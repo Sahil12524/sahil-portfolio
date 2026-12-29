@@ -355,8 +355,8 @@ export const TIMELINE: TimelineItem[] = [
     organization: 'Vidyalankar Polytechnic',
     location: 'Mumbai, India',
     period: '2019 — 2022',
-    badge: '74.11%',
-    details: ['Completed with 74.11% in a single attempt (regular mode).'],
+    badge: 'COMPLETED',
+    details: ['Completed in a single attempt (regular mode), Vidyalankar Polytechnic, Mumbai.'],
   },
 ];
 

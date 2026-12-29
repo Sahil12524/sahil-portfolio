@@ -67,7 +67,7 @@ function runCommand(raw: string, metrics: PortfolioMetrics): Omit<TerminalLine, 
       { kind: 'amber', text: '── 15-Second Hiring Snapshot ──' },
       { kind: 'out', text: 'Candidate : Sahil Bhandari (Mumbai, India)' },
       { kind: 'out', text: 'Target    : Junior Linux SysAdmin / Infra / IT Ops' },
-      { kind: 'out', text: 'Education : Diploma CS (74.11%) · B.Sc. IT (Pursuing)' },
+      { kind: 'out', text: 'Education : Diploma CS · B.Sc. IT (Pursuing)' },
       { kind: 'ok', text: `Shipped   : MailBridge · HA DNS · ${fmt(metrics.profile.totalDownloads)} DL · ${fmt(metrics.profile.totalStars)}★` },
       { kind: 'ok', text: 'Standout  : Live TLS fix · VM-first safety · x86-64' },
       { kind: 'muted', text: 'Tip: Click "Resume PDF" or "LinkedIn" to connect.' },
@@ -127,7 +127,7 @@ function runCommand(raw: string, metrics: PortfolioMetrics): Omit<TerminalLine, 
     return [
       { kind: 'amber', text: PROFILE.fullName },
       { kind: 'out', text: `${PROFILE.role} | ${PROFILE.tagline}` },
-      { kind: 'out', text: 'Diploma in Computer Engineering (74.11%) · B.Sc. IT' },
+      { kind: 'out', text: 'Diploma in Computer Engineering · B.Sc. IT' },
       { kind: 'out', text: 'Ubuntu ARM64 · Docker · Postfix · WireGuard · Bash.' },
     ];
   }
