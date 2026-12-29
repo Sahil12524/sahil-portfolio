@@ -146,7 +146,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Ubuntu ARM64', 'Postfix', 'Dovecot', 'MariaDB', 'Caddy', 'OCI Relay'],
     repos: ['MailBridge'],
-    links: [{ label: 'GitHub Repo', url: 'https://github.com/Sahil12524/MailBridge' }],
+    links: [{ label: 'MailBridge Repo', url: 'https://github.com/Sahil12524/MailBridge' }],
   },
   {
     id: 'pihole-stack',
@@ -224,7 +224,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['VB.NET', 'WinForms', '.NET', 'Windows', 'GitHub Releases'],
     repos: ['Minecraft-Launch-Script-VB-WinForms'],
-    links: [{ label: 'GitHub Repo', url: 'https://github.com/Sahil12524/Minecraft-Launch-Script-VB-WinForms' }],
+    links: [{ label: 'Minecraft Utility Repo', url: 'https://github.com/Sahil12524/Minecraft-Launch-Script-VB-WinForms' }],
   },
   {
     id: 'copyq-sanitizer',
@@ -242,7 +242,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['JavaScript', 'CopyQ', 'Regex', 'Security Hygiene', 'Windows'],
     repos: ['CopyQ-Clipboard-Sanitizer'],
-    links: [{ label: 'GitHub Repo', url: 'https://github.com/Sahil12524/CopyQ-Clipboard-Sanitizer' }],
+    links: [{ label: 'CopyQ Sanitizer Repo', url: 'https://github.com/Sahil12524/CopyQ-Clipboard-Sanitizer' }],
   },
   {
     id: 'low-level-labs',

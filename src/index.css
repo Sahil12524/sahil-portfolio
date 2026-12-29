@@ -220,15 +220,25 @@
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
-@keyframes shimmer-line {
-  0% { background-position: -100% 0; }
-  100% { background-position: 200% 0; }
+@keyframes shimmer-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
 }
 
 .flow-beam {
-  background: linear-gradient(90deg, rgba(245,158,11,0.15), rgba(52,211,153,0.9), rgba(245,158,11,0.15));
-  background-size: 200% 100%;
-  animation: shimmer-line 2.2s linear infinite;
+  position: relative;
+  overflow: hidden;
+  background: rgba(245, 158, 11, 0.2);
+}
+
+.flow-beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.95), transparent);
+  animation: shimmer-slide 1.8s linear infinite;
+  will-change: transform;
 }
 
 /* Terminal scrollbar */
@@ -253,7 +263,7 @@
   .float-chip,
   .float-chip-delayed,
   .status-pulse,
-  .flow-beam {
+  .flow-beam::after {
     animation: none;
   }
   html {
