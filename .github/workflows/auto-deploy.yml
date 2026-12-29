@@ -5,30 +5,27 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout portfolio repo
+      - name: Checkout portfolio source
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Build the site
+      - name: Build static site
         run: npm run build
-
-      - name: Prepare publish folder
-        run: |
-          rm -rf publish
-          mkdir publish
-          cp -r dist/public/* publish/
 
       - name: Checkout GitHub Pages repo
         uses: actions/checkout@v4
@@ -40,16 +37,20 @@ jobs:
       - name: Preserve CNAME
         run: |
           if [ -f pages/CNAME ]; then
-            cp pages/CNAME publish/CNAME
+            cp pages/CNAME dist/CNAME
           fi
 
-      - name: Deploy new build to GitHub Pages repo
+      - name: Deploy dist/ to Sahil12524/sahil12524.github.io
         run: |
-          rm -rf pages/*
-          cp -r publish/* pages/
+          find pages -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -r dist/. pages/
           cd pages
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
-          git add .
-          git commit -m "Auto-deploy from sahil-portfolio" || echo "No changes"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to deploy."
+            exit 0
+          fi
+          git commit -m "chore: auto-deploy from sahil-portfolio"
           git push

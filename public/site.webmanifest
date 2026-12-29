@@ -1,0 +1,16 @@
+{
+  "name": "Sahil Bhandari — Linux System Administrator",
+  "short_name": "Sahil Bhandari",
+  "description": "Linux System Administrator portfolio covering OCI ARM64, Docker, Postfix/Dovecot mail infrastructure, DNS, TLS, and Keepalived HA.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070a0f",
+  "theme_color": "#070a0f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
