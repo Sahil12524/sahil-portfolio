@@ -42,6 +42,7 @@ import {
 import { Navbar } from './components/Navbar';
 import { InteractiveTerminal } from './components/InteractiveTerminal';
 import { MailBridgeDiagram } from './components/MailBridgeDiagram';
+import { ShowcaseGallery } from './components/ShowcaseGallery';
 import { TiltCard } from './components/TiltCard';
 import { VisitorIpCard } from './components/VisitorIpCard';
 import { useLiveMetrics, type PortfolioMetrics } from './hooks/useLiveMetrics';
@@ -705,6 +706,9 @@ export function App() {
             })}
           </div>
         </section>
+
+        {/* SHOWCASE GALLERY — REAL SCREENSHOTS & PROOF */}
+        <ShowcaseGallery />
 
         {/* TECHNICAL STACK */}
         <section id="stack" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">

@@ -5,6 +5,7 @@ import { PROFILE } from '../data/portfolio';
 const NAV_ITEMS = [
   { label: 'Architecture', href: '#architecture' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Showcase', href: '#showcase' },
   { label: 'Stack', href: '#stack' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
