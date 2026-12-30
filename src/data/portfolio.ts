@@ -64,6 +64,8 @@ export const PROFILE = {
   razorpayUrl: 'https://razorpay.me/@Sahil12524',
   steamUrl: 'https://steamcommunity.com/id/Sahil_Bhandari/',
   steamCuratorUrl: 'https://store.steampowered.com/curator/45285108/',
+  instagramUrl: 'https://www.instagram.com/___sahil_bhandari___/',
+  instagramHandle: '@___sahil_bhandari___',
   summary:
     'I build, secure, and operate self-hosted Linux and cloud infrastructure — from OCI ARM64 VPS stacks and decoupled Postfix/Dovecot mail pipelines to Keepalived DNS failover and automated TLS renewals. Backed by a Computer Engineering diploma, ongoing B.Sc. IT studies, and a low-level C++/x86-64 debugging mindset.',
 };
@@ -423,6 +425,12 @@ export const ELSEWHERE_LINKS = [
     label: 'Support / Donate',
     note: 'Support my open-source & mod work via Razorpay',
     url: 'https://razorpay.me/@Sahil12524',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    note: '@___sahil_bhandari___',
+    url: 'https://www.instagram.com/___sahil_bhandari___/',
   },
   {
     id: 'steam',

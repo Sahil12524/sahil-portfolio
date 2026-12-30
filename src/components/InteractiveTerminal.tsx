@@ -192,6 +192,7 @@ function runCommand(raw: string, metrics: PortfolioMetrics): Omit<TerminalLine, 
       { kind: 'out', text: `play     : ${PROFILE.googlePlayUrl}` },
       { kind: 'out', text: `nexus    : ${PROFILE.nexusModsUrl}` },
       { kind: 'out', text: `discord  : ${PROFILE.discordUrl}` },
+      { kind: 'out', text: `insta    : ${PROFILE.instagramUrl}` },
       { kind: 'out', text: `youtube  : ${PROFILE.youtubeUrl}` },
       { kind: 'out', text: `razorpay : ${PROFILE.razorpayUrl}` },
     ];
