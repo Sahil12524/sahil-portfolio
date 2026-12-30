@@ -61,6 +61,7 @@ export const PROFILE = {
   nexusModsUrl: 'https://www.nexusmods.com/profile/Sahil12524/mods',
   googlePlayUrl: 'https://play.google.com/store/apps/dev?id=8461621684600066533',
   discordUrl: 'https://discord.com/invite/rgJrCWfQ9u',
+  discordProfileUrl: 'https://discord.com/users/565472649539485696',
   razorpayUrl: 'https://razorpay.me/@Sahil12524',
   steamUrl: 'https://steamcommunity.com/id/Sahil_Bhandari/',
   steamCuratorUrl: 'https://store.steampowered.com/curator/45285108/',
