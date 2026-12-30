@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Briefcase,
@@ -41,11 +41,16 @@ import {
 } from './data/portfolio';
 import { Navbar } from './components/Navbar';
 import { InteractiveTerminal } from './components/InteractiveTerminal';
-import { MailBridgeDiagram } from './components/MailBridgeDiagram';
-import { ShowcaseGallery } from './components/ShowcaseGallery';
 import { TiltCard } from './components/TiltCard';
 import { VisitorIpCard } from './components/VisitorIpCard';
 import { useLiveMetrics, type PortfolioMetrics } from './hooks/useLiveMetrics';
+
+const MailBridgeDiagram = lazy(() =>
+  import('./components/MailBridgeDiagram').then((m) => ({ default: m.MailBridgeDiagram }))
+);
+const ShowcaseGallery = lazy(() =>
+  import('./components/ShowcaseGallery').then((m) => ({ default: m.ShowcaseGallery }))
+);
 
 const CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -263,37 +268,41 @@ export function App() {
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
+                  aria-label="Sahil Bhandari (Sahil12524) on LinkedIn"
                   className="inline-flex items-center gap-1.5 hover:text-[#fde68a] transition-colors"
                 >
-                  <Linkedin className="w-3.5 h-3.5" />
+                  <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
                   LinkedIn
                 </a>
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
+                  aria-label="Sahil Bhandari (Sahil12524) on GitHub"
                   className="inline-flex items-center gap-1.5 hover:text-[#fde68a] transition-colors"
                 >
-                  <Github className="w-3.5 h-3.5" />
+                  <Github className="w-3.5 h-3.5" aria-hidden="true" />
                   GitHub
                 </a>
                 <a
                   href={PROFILE.nexusModsUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
+                  aria-label="Sahil Bhandari (Sahil12524) on Nexus Mods"
                   className="inline-flex items-center gap-1.5 hover:text-[#fde68a] transition-colors"
                 >
-                  <Gamepad2 className="w-3.5 h-3.5" />
+                  <Gamepad2 className="w-3.5 h-3.5" aria-hidden="true" />
                   Nexus Mods
                 </a>
                 <a
                   href={PROFILE.youtubeUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
+                  aria-label="Sahil Bhandari (@Sahil_Bhandari) on YouTube"
                   className="inline-flex items-center gap-1.5 hover:text-[#fde68a] transition-colors"
                 >
-                  <Youtube className="w-3.5 h-3.5" />
+                  <Youtube className="w-3.5 h-3.5" aria-hidden="true" />
                   {PROFILE.youtubeHandle}
                 </a>
               </div>
@@ -451,7 +460,8 @@ export function App() {
               <a
                 href={PROFILE.nexusModsUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
+                aria-label="Sahil Bhandari (Sahil12524) mods on Nexus Mods"
                 className="panel panel-hover rounded-xl px-4 py-4 col-span-2 sm:col-span-1 flex flex-col justify-between group"
               >
                 <div>
@@ -509,7 +519,9 @@ export function App() {
         </section>
 
         {/* MAILBRIDGE ARCHITECTURE SPOTLIGHT */}
-        <MailBridgeDiagram />
+        <Suspense fallback={<div id="architecture" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 min-h-[520px]" aria-hidden="true" />}>
+          <MailBridgeDiagram />
+        </Suspense>
 
         {/* ENGINEERING OUTCOMES — REAL PROBLEMS SOLVED */}
         <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-10 sm:pb-14">
@@ -708,7 +720,9 @@ export function App() {
         </section>
 
         {/* SHOWCASE GALLERY — REAL SCREENSHOTS & PROOF */}
-        <ShowcaseGallery />
+        <Suspense fallback={<div id="showcase" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 min-h-[680px]" aria-hidden="true" />}>
+          <ShowcaseGallery />
+        </Suspense>
 
         {/* TECHNICAL STACK */}
         <section id="stack" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
@@ -830,9 +844,9 @@ export function App() {
 
           {/* 3x2 Profiles & Community Grid */}
           <div className="mt-10">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8b9ab0] mb-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8b9ab0] mb-4">
               Profiles, Published Work &amp; Community
-            </div>
+            </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {COMMUNITY.map((entry) => {
                 const Icon =
@@ -852,7 +866,8 @@ export function App() {
                     key={entry.id}
                     href={entry.url}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
+                    aria-label={`Sahil Bhandari (Sahil12524) — ${entry.title}`}
                     className="panel panel-hover rounded-2xl p-5 flex flex-col h-full group"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -899,7 +914,8 @@ export function App() {
                       key={item.id}
                       href={item.url}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel={isDonate ? 'noopener noreferrer' : 'me noopener noreferrer'}
+                      aria-label={`${item.label} — Sahil Bhandari (Sahil12524)`}
                       title={item.note}
                       className={`inline-flex items-center gap-1.5 font-mono text-[11.5px] px-3 py-1 rounded-lg border transition-colors ${
                         isDonate
@@ -946,7 +962,8 @@ export function App() {
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
+                  aria-label="Sahil Bhandari (Sahil12524) on LinkedIn"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-white/12 bg-white/[0.03] text-[#e8edf2] font-mono text-xs hover:border-[#f59e0b]/40 transition-colors"
                 >
                   <Linkedin className="w-3.5 h-3.5 text-[#f59e0b]" />
@@ -974,13 +991,14 @@ export function App() {
       <footer className="no-print border-t border-white/[0.1] bg-[#070a0f]/45 backdrop-blur-md py-7">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9fb0c2]">
           <p className="font-mono">
-            © <time dateTime={String(new Date().getFullYear())}>{new Date().getFullYear()}</time> {PROFILE.shortName} · Hosted on GitHub Pages &amp; Cloudflare
+            © <time dateTime={String(new Date().getFullYear())}>{new Date().getFullYear()}</time> {PROFILE.shortName} ({PROFILE.githubHandle}) · Hosted on GitHub Pages &amp; Cloudflare
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono">
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
+              aria-label="Sahil Bhandari (Sahil12524) on LinkedIn"
               className="hover:text-[#e8edf2] transition-colors"
             >
               LinkedIn
@@ -988,7 +1006,8 @@ export function App() {
             <a
               href={PROFILE.githubUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
+              aria-label="Sahil Bhandari (Sahil12524) on GitHub"
               className="hover:text-[#e8edf2] transition-colors"
             >
               GitHub
@@ -996,7 +1015,8 @@ export function App() {
             <a
               href={PROFILE.googlePlayUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
+              aria-label="Sahil Bhandari (Sahil12524) on Google Play"
               className="hover:text-[#e8edf2] transition-colors"
             >
               Google Play
@@ -1004,7 +1024,8 @@ export function App() {
             <a
               href={PROFILE.nexusModsUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
+              aria-label="Sahil Bhandari (Sahil12524) on Nexus Mods"
               className="hover:text-[#e8edf2] transition-colors"
             >
               Nexus Mods
@@ -1012,7 +1033,8 @@ export function App() {
             <a
               href={PROFILE.youtubeUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
+              aria-label="Sahil Bhandari (@Sahil_Bhandari) on YouTube"
               className="hover:text-[#e8edf2] transition-colors"
             >
               YouTube
@@ -1020,12 +1042,17 @@ export function App() {
             <a
               href={PROFILE.discordUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
+              aria-label="Sahil Bhandari (Sahil12524) Discord Community"
               className="hover:text-[#e8edf2] transition-colors"
             >
               Discord
             </a>
-            <a href={`mailto:${PROFILE.email}`} className="hover:text-[#e8edf2] transition-colors">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email Sahil Bhandari at sahil@sahilbhandari.uk"
+              className="hover:text-[#e8edf2] transition-colors"
+            >
               Email
             </a>
           </div>

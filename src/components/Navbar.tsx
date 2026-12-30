@@ -50,8 +50,15 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5 group">
-          <span className="h-8 w-8 rounded-xl glass flex items-center justify-center font-mono text-xs font-semibold text-[#f59e0b] group-hover:border-[#f59e0b]/55 transition-colors">
+        <a
+          href="#top"
+          aria-label="Sahil Bhandari (Sahil12524) — Back to top"
+          className="flex items-center gap-2.5 group"
+        >
+          <span
+            aria-hidden="true"
+            className="h-8 w-8 rounded-xl glass flex items-center justify-center font-mono text-xs font-semibold text-[#f59e0b] group-hover:border-[#f59e0b]/55 transition-colors"
+          >
             &gt;_
           </span>
           <span className="font-mono text-sm font-medium text-[#f0f4f8] tracking-tight">
@@ -59,7 +66,7 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-full glass">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-full glass">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}

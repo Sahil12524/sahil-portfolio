@@ -302,7 +302,8 @@ export function ShowcaseGallery() {
               <a
                 href={activeItem.linkUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={activeItem.linkUrl.includes('nexusmods.com') ? 'me noopener noreferrer' : 'noopener noreferrer'}
+                aria-label={`${activeItem.linkLabel} — ${activeItem.title}`}
                 className="inline-flex items-center gap-1.5 font-mono text-xs px-3 py-1.5 rounded-lg border border-[#f59e0b]/40 bg-[#f59e0b]/12 text-[#fde68a] hover:bg-[#f59e0b]/22 transition-colors shrink-0 w-fit"
               >
                 <span>{activeItem.linkLabel}</span>
