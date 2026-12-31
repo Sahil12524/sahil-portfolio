@@ -1,6 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
+  BadgeCheck,
   Briefcase,
   Check,
   Copy,
@@ -908,7 +909,13 @@ export function App() {
               <div className="flex flex-wrap items-center gap-3">
                 {ELSEWHERE_LINKS.map((item) => {
                   const isDonate = item.id === 'razorpay';
-                  const Icon = isDonate ? Heart : item.id === 'instagram' ? Instagram : Gamepad2;
+                  const Icon = isDonate
+                    ? Heart
+                    : item.id === 'instagram'
+                      ? Instagram
+                      : item.id === 'orcid'
+                        ? BadgeCheck
+                        : Gamepad2;
                   return (
                     <a
                       key={item.id}

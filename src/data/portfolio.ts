@@ -67,6 +67,7 @@ export const PROFILE = {
   steamCuratorUrl: 'https://store.steampowered.com/curator/45285108/',
   instagramUrl: 'https://www.instagram.com/___sahil_bhandari___/',
   instagramHandle: '@___sahil_bhandari___',
+  orcidUrl: 'https://orcid.org/0009-0004-4776-0776',
   summary:
     'I’m Sahil Bhandari (Sahil12524) — I build, secure, and operate self-hosted Linux and cloud infrastructure, from OCI ARM64 VPS stacks and decoupled Postfix/Dovecot mail pipelines to Keepalived DNS failover and automated TLS renewals. Backed by a Computer Engineering diploma, ongoing B.Sc. IT studies, and a low-level C++/x86-64 debugging mindset.',
 };
@@ -426,6 +427,12 @@ export const ELSEWHERE_LINKS = [
     label: 'Support / Donate',
     note: 'Support my open-source & mod work via Razorpay',
     url: 'https://razorpay.me/@Sahil12524',
+  },
+  {
+    id: 'orcid',
+    label: 'ORCID',
+    note: '0009-0004-4776-0776',
+    url: 'https://orcid.org/0009-0004-4776-0776',
   },
   {
     id: 'instagram',
